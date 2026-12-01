@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A shared bachata move list. Open it in the Bachata Dance App.">
+  <title>Shared list — Bachata Dance App</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --card: #ffffff;
+      --ink: #1c2430;
+      --muted: #4d5a6a;
+      --line: #d9d3c7;
+      --accent: #1f5f8b;
+      --pink: #c42a7a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    header, main, footer { max-width: 28rem; margin: 0 auto; padding: 0 1.25rem; }
+    header { padding-top: 2.25rem; padding-bottom: 1rem; }
+    h1 { font-size: 1.7rem; line-height: 1.2; margin: 0 0 0.35rem; }
+    .meta { color: var(--muted); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 0.92rem; }
+    main { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1.5rem 1.4rem 1.75rem; margin-bottom: 2rem; }
+    p { font-size: 1.02rem; }
+    .code { font-family: ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 0.04em; }
+    .actions { display: flex; flex-direction: column; gap: 0.6rem; margin: 1.2rem 0 0.4rem; }
+    a.btn {
+      display: block; text-align: center; text-decoration: none;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-weight: 600; border-radius: 999px; padding: 0.75rem 1rem;
+    }
+    a.btn-primary { background: var(--pink); color: #fff; }
+    a.btn-secondary { background: var(--accent); color: #fff; }
+    #status { color: var(--muted); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 0.92rem; }
+    footer {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--muted); font-size: 0.88rem; padding-bottom: 2.5rem;
+    }
+    footer a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Shared move list</h1>
+    <p class="meta">Bachata Dance App</p>
+  </header>
+  <main>
+    <p id="intro">Someone shared a bachata move list with you. Open it in the app to save a copy and practice the moves.</p>
+    <p id="status"></p>
+    <div class="actions">
+      <a class="btn btn-primary" id="openApp" href="bachatadance://">Open in the Bachata app</a>
+      <a class="btn btn-secondary" href="https://apps.apple.com/app/id1670758127">Get the app on the App Store</a>
+    </div>
+    <p class="meta">If the app is already installed, the first button should open this list directly. Shared lists show the author’s username. You can report a list or block a user from inside the app. Community rules: <a href="../terms.html#community">Terms of Use</a>.</p>
+  </main>
+  <footer>
+    <p><a href="../index.html">Bachata Dance App</a> · <a href="../terms.html">Terms</a> · <a href="../privacy.html">Privacy</a> · <a href="../support.html">Support</a></p>
+  </footer>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var code = (params.get('c') || '').trim();
+      var ok = /^[1-9A-HJ-NP-Za-km-z]{6,12}$/.test(code);
+      var open = document.getElementById('openApp');
+      var status = document.getElementById('status');
+      if (ok) {
+        open.href = 'bachatadance://list/' + encodeURIComponent(code);
+        status.innerHTML = 'List code: <span class="code">' + code.replace(/[&<>]/g, '') + '</span>';
+        fetch('https://api.greenscreenapp.us/v2/community/lists/' + encodeURIComponent(code))
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (data) {
+            if (!data || !data.list && !data.title) return;
+            var list = data.list || data;
+            var title = list.title || '';
+            var n = typeof list.itemCount === 'number' ? list.itemCount : (list.items || []).length;
+            var handle = list.ownerHandle ? '@' + list.ownerHandle : '';
+            if (title) {
+              document.getElementById('intro').textContent = title + (n ? ' — ' + n + ' move' + (n === 1 ? '' : 's') : '') + (handle ? ' by ' + handle : '') + '.';
+              document.title = title + ' — Bachata Dance App';
+            }
+          })
+          .catch(function () { /* CORS or API unavailable: the deep link still works */ });
+      } else {
+        open.href = 'https://apps.apple.com/app/id1670758127';
+        status.textContent = 'This link is missing a valid list code. Open the Bachata Dance App to browse or share lists.';
+      }
+    })();
+  </script>
+</body>
+</html>
