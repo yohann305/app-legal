@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apps by Yohann Taieb — Download on iPhone, Mac and Android</title>
+<meta name="description" content="All apps by Yohann Taieb in one place: Green Screen Live, Video Teleprompter Pro, Colorblind Eye Exam Test, WordSearch Winners, Word Guess Daily and Bachata Dance App, with links to the App Store, Mac App Store and Google Play.">
+<link rel="canonical" href="https://yohann305.github.io/app-legal/apps/">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Apps by Yohann Taieb">
+<meta property="og:description" content="Creative tools, color-vision screening, dance lessons and word puzzles. Get them on iPhone, iPad, Mac and Android.">
+<meta property="og:url" content="https://yohann305.github.io/app-legal/apps/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://yohann305.github.io/app-legal/apps/img/greenscreen.webp">
+<link rel="icon" href="img/greenscreen.webp" type="image/webp">
+<style>
+  :root {
+    --bg: #f5f5f7;
+    --bg-2: #ececf1;
+    --surface: rgba(255,255,255,.78);
+    --surface-solid: #ffffff;
+    --ink: #11131a;
+    --muted: #5b6070;
+    --line: rgba(17,19,26,.09);
+    --btn: #11131a;
+    --btn-ink: #ffffff;
+    --btn-2: rgba(17,19,26,.05);
+    --shadow: 0 1px 2px rgba(17,19,26,.04), 0 12px 32px -12px rgba(17,19,26,.14);
+    --shadow-hover: 0 2px 4px rgba(17,19,26,.05), 0 28px 56px -20px rgba(17,19,26,.24);
+    --glow-a: rgba(52,199,89,.22);
+    --glow-b: rgba(94,92,230,.20);
+    --glow-c: rgba(255,149,0,.16);
+    --radius: 26px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #07080c;
+      --bg-2: #0d0f16;
+      --surface: rgba(22,24,33,.72);
+      --surface-solid: #14161f;
+      --ink: #f4f5f8;
+      --muted: #a3a8b8;
+      --line: rgba(255,255,255,.09);
+      --btn: #f4f5f8;
+      --btn-ink: #0a0b10;
+      --btn-2: rgba(255,255,255,.07);
+      --shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 16px 40px -18px rgba(0,0,0,.7);
+      --shadow-hover: 0 1px 0 rgba(255,255,255,.08) inset, 0 32px 64px -22px rgba(0,0,0,.85);
+      --glow-a: rgba(48,209,88,.22);
+      --glow-b: rgba(125,122,255,.24);
+      --glow-c: rgba(255,159,10,.14);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible, button:focus-visible { outline: 3px solid #5e5ce6; outline-offset: 3px; border-radius: 12px; }
+  .skip { position: absolute; left: -999px; top: 0; }
+  .skip:focus { left: 1rem; top: 1rem; z-index: 10; background: var(--surface-solid); padding: .5rem .8rem; }
+
+  /* Ambient background */
+  .aura { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+  .aura span { position: absolute; border-radius: 50%; filter: blur(90px); }
+  .aura .a { width: 52vw; height: 52vw; left: -12vw; top: -18vw; background: var(--glow-a); }
+  .aura .b { width: 48vw; height: 48vw; right: -14vw; top: -8vw; background: var(--glow-b); }
+  .aura .c { width: 40vw; height: 40vw; left: 30vw; top: 60vh; background: var(--glow-c); }
+
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+
+  /* Hero */
+  header.hero { text-align: center; padding: 88px 0 40px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--muted); padding: 7px 14px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--surface); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  }
+  .eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: #30d158; box-shadow: 0 0 0 4px rgba(48,209,88,.18); }
+  h1 {
+    font-size: clamp(40px, 7vw, 76px); line-height: 1.02; letter-spacing: -0.045em;
+    margin: 22px 0 16px; font-weight: 700;
+  }
+  h1 .grad {
+    background: linear-gradient(100deg, #30d158 0%, #5e5ce6 55%, #ff9f0a 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .lead { max-width: 620px; margin: 0 auto; font-size: clamp(17px, 2vw, 21px); color: var(--muted); }
+
+  /* Icon strip */
+  .strip { display: flex; justify-content: center; gap: 14px; margin: 38px 0 0; flex-wrap: wrap; }
+  .strip a { display: block; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+  .strip img {
+    width: 64px; height: 64px; border-radius: 22.5%; display: block;
+    box-shadow: 0 10px 24px -10px rgba(0,0,0,.35), 0 0 0 1px var(--line);
+  }
+  .strip a:nth-child(odd) { transform: translateY(-4px); }
+  .strip a:hover { transform: translateY(-10px) scale(1.06); }
+
+  /* Grid */
+  main { padding: 36px 0 24px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media (max-width: 980px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } header.hero { padding-top: 56px; } }
+
+  .card {
+    position: relative; display: flex; flex-direction: column;
+    padding: 26px; border-radius: var(--radius);
+    background: var(--surface); border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%);
+    transition: transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s ease, border-color .3s ease;
+    overflow: hidden; isolation: isolate;
+  }
+  .card::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--tint) 22%, transparent), transparent 60%);
+    transition: opacity .4s ease;
+  }
+  .card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); border-color: color-mix(in srgb, var(--tint) 35%, var(--line)); }
+  .card:hover::before { opacity: 1; }
+
+  .head { display: flex; align-items: center; gap: 16px; }
+  .icon {
+    width: 76px; height: 76px; flex: none; border-radius: 22.5%;
+    box-shadow: 0 10px 22px -10px rgba(0,0,0,.45), 0 0 0 1px var(--line);
+    transition: transform .45s cubic-bezier(.2,.8,.2,1);
+  }
+  .card:hover .icon { transform: scale(1.06) rotate(-3deg); }
+  h2 { font-size: 21px; line-height: 1.15; margin: 0 0 8px; letter-spacing: -0.025em; font-weight: 650; }
+
+  .platforms { display: flex; flex-wrap: wrap; gap: 6px; }
+  .plat {
+    font-size: 11.5px; font-weight: 600; letter-spacing: .01em; color: var(--muted);
+    padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--btn-2);
+  }
+
+  .pitch { margin: 18px 0 22px; font-size: 16px; color: var(--muted); flex: 1; }
+
+  .links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 14px; font-weight: 600; padding: 9px 14px; border-radius: 12px;
+    background: var(--btn-2); border: 1px solid var(--line);
+    transition: transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .btn svg { width: 16px; height: 16px; flex: none; }
+  .btn:hover { transform: translateY(-1px); border-color: color-mix(in srgb, var(--tint) 50%, var(--line)); }
+  .btn:active { transform: translateY(0) scale(.98); }
+  .btn.primary { background: var(--btn); color: var(--btn-ink); border-color: transparent; }
+  .btn.primary:hover { filter: brightness(1.08); }
+
+  /* Secondary section */
+  .more { margin-top: 64px; }
+  .more h3 { font-size: 15px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 16px; font-weight: 600; }
+  .mini-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 980px) { .mini-grid { grid-template-columns: 1fr; } }
+  .mini {
+    display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 20px;
+    background: var(--surface); border: 1px solid var(--line);
+    transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease;
+  }
+  .mini:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+  .mini img { width: 52px; height: 52px; border-radius: 22.5%; box-shadow: 0 0 0 1px var(--line); }
+  .mini b { display: block; font-size: 15.5px; letter-spacing: -0.015em; }
+  .mini span { display: block; font-size: 13.5px; color: var(--muted); }
+  .mini .arrow { margin-left: auto; color: var(--muted); transition: transform .3s ease; }
+  .mini:hover .arrow { transform: translateX(3px); color: var(--ink); }
+
+  footer { margin-top: 72px; padding: 28px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; text-align: center; }
+  footer a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
+  footer a:hover { text-decoration-color: currentColor; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before { transition: none !important; animation: none !important; }
+    .card:hover, .strip a:hover, .mini:hover, .btn:hover { transform: none; }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Apps by Yohann Taieb",
+  "url": "https://yohann305.github.io/app-legal/apps/",
+  "itemListElement": [
+    {"@type":"ListItem","position":1,"item":{"@type":"SoftwareApplication","name":"Green Screen Live Video Record","operatingSystem":"iOS, macOS, Android","url":"https://greenscreenapp.us/","sameAs":["https://apps.apple.com/us/app/green-screen-live-video-record/id1165505071","https://play.google.com/store/apps/details?id=com.appsfresh.greenscreen"]}},
+    {"@type":"ListItem","position":2,"item":{"@type":"SoftwareApplication","name":"Video Teleprompter Pro","operatingSystem":"iOS, macOS, Android","url":"https://yohann305.github.io/app-legal/video-teleprompter-pro/","sameAs":["https://apps.apple.com/us/app/video-teleprompter-pro/id1104659250","https://play.google.com/store/apps/details?id=com.appfresh.videoteleprompterpro"]}},
+    {"@type":"ListItem","position":3,"item":{"@type":"SoftwareApplication","name":"Colorblind Eye Exam Test","operatingSystem":"iOS, macOS","url":"https://yohann305.github.io/app-legal/colorblind/","sameAs":["https://apps.apple.com/us/app/colorblind-eye-exam-test/id588145141"]}},
+    {"@type":"ListItem","position":4,"item":{"@type":"SoftwareApplication","name":"WordSearch Winners","operatingSystem":"iOS","url":"https://yohann305.github.io/app-legal/wordsearch-winners/","sameAs":["https://apps.apple.com/us/app/wordsearch-winners/id6813906334"]}},
+    {"@type":"ListItem","position":5,"item":{"@type":"SoftwareApplication","name":"Word Guess Daily Brain Trainer","operatingSystem":"iOS","url":"https://yohann305.github.io/app-legal/wordguess/","sameAs":["https://apps.apple.com/us/app/word-guess-daily-brain-trainer/id600633777"]}},
+    {"@type":"ListItem","position":6,"item":{"@type":"SoftwareApplication","name":"Bachata Dance App","operatingSystem":"iOS","url":"https://yohann305.github.io/app-legal/bachata-ios/","sameAs":["https://apps.apple.com/us/app/bachata-dance-app/id1670758127"]}}
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#apps">Skip to apps</a>
+<div class="aura" aria-hidden="true"><span class="a"></span><span class="b"></span><span class="c"></span></div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow"><i aria-hidden="true"></i> Yohann Taieb · Independent apps</span>
+    <h1>Apps made for<br><span class="grad">creating, learning &amp; play</span></h1>
+    <p class="lead">Green screen video, teleprompters, color-vision screening, bachata lessons and word puzzles. Pick an app and get it from your store.</p>
+    <div class="strip" aria-hidden="true">
+      <a href="#greenscreen" tabindex="-1"><img src="img/greenscreen.webp" alt="" width="64" height="64"></a>
+      <a href="#teleprompter" tabindex="-1"><img src="img/teleprompter.webp" alt="" width="64" height="64"></a>
+      <a href="#colorblind" tabindex="-1"><img src="img/colorblind.webp" alt="" width="64" height="64"></a>
+      <a href="#wordsearch" tabindex="-1"><img src="img/wordsearch.webp" alt="" width="64" height="64"></a>
+      <a href="#wordguess" tabindex="-1"><img src="img/wordguess.webp" alt="" width="64" height="64"></a>
+      <a href="#bachata" tabindex="-1"><img src="img/bachata.webp" alt="" width="64" height="64"></a>
+    </div>
+  </div>
+</header>
+
+<main id="apps" class="wrap">
+  <div class="grid">
+
+    <article class="card" id="greenscreen" style="--tint:#30d158">
+      <div class="head">
+        <img class="icon" src="img/greenscreen.webp" alt="Green Screen Live icon" width="76" height="76">
+        <div>
+          <h2>Green Screen Live</h2>
+          <div class="platforms"><span class="plat">iPhone &amp; iPad</span><span class="plat">Mac</span><span class="plat">Android</span></div>
+        </div>
+      </div>
+      <p class="pitch">Swap your background live while you record, with no editing afterwards.</p>
+      <div class="links">
+        <a class="btn primary" href="https://greenscreenapp.us/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Website</a>
+        <a class="btn" href="https://apps.apple.com/us/app/green-screen-live-video-record/id1165505071"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.78c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.89 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.43-3.67zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.67 1.37-.59.68-1.1 1.76-.96 2.8 1.01.08 2.05-.52 2.69-1.28z"/></svg>App Store</a>
+        <a class="btn" href="https://apps.apple.com/us/app/green-screen-live-video-record/id1165505071?platform=mac"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.78c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.89 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.43-3.67zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.67 1.37-.59.68-1.1 1.76-.96 2.8 1.01.08 2.05-.52 2.69-1.28z"/></svg>Mac App Store</a>
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.appsfresh.greenscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d3ff" d="M3.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l.1.1 9.3-9.3v-.2L3.7 2.2l-.1.1z"/><path fill="#ffce00" d="M16.1 15.6 13 12.5v-.2l3.1-3.1.1.1 3.7 2.1c1 .6 1 1.5 0 2.1l-3.8 2.1z"/><path fill="#ff3a44" d="m16.2 15.5-3.2-3.2-9.4 9.4c.3.4.9.4 1.6 0l11-6.2z"/><path fill="#00f076" d="m16.2 9.3-11-6.2c-.7-.4-1.3-.3-1.6 0l9.4 9.4 3.2-3.2z"/></svg>Google Play</a>
+      </div>
+    </article>
+
+    <article class="card" id="teleprompter" style="--tint:#ff453a">
+      <div class="head">
+        <img class="icon" src="img/teleprompter.webp" alt="Video Teleprompter Pro icon" width="76" height="76">
+        <div>
+          <h2>Video Teleprompter Pro</h2>
+          <div class="platforms"><span class="plat">iPhone &amp; iPad</span><span class="plat">Mac</span><span class="plat">Android</span></div>
+        </div>
+      </div>
+      <p class="pitch">Read your script on screen, close to the lens, while you film.</p>
+      <div class="links">
+        <a class="btn primary" href="https://yohann305.github.io/app-legal/video-teleprompter-pro/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Website</a>
+        <a class="btn" href="https://apps.apple.com/us/app/video-teleprompter-pro/id1104659250"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.78c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.89 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.43-3.67zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.67 1.37-.59.68-1.1 1.76-.96 2.8 1.01.08 2.05-.52 2.69-1.28z"/></svg>App Store</a>
+        <a class="btn" href="https://apps.apple.com/us/app/video-teleprompter-pro/id1104659250?platform=mac"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.78c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.89 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.43-3.67zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.67 1.37-.59.68-1.1 1.76-.96 2.8 1.01.08 2.05-.52 2.69-1.28z"/></svg>Mac App Store</a>
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.appfresh.videoteleprompterpro"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d3ff" d="M3.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l.1.1 9.3-9.3v-.2L3.7 2.2l-.1.1z"/><path fill="#ffce00" d="M16.1 15.6 13 12.5v-.2l3.1-3.1.1.1 3.7 2.1c1 .6 1 1.5 0 2.1l-3.8 2.1z"/><path fill="#ff3a44" d="m16.2 15.5-3.2-3.2-9.4 9.4c.3.4.9.4 1.6 0l11-6.2z"/><path fill="#00f076" d="m16.2 9.3-11-6.2c-.7-.4-1.3-.3-1.6 0l9.4 9.4 3.2-3.2z"/></svg>Google Play</a>
+      </div>
+    </article>
+
+    <article class="card" id="colorblind" style="--tint:#ff9f0a">
+      <div class="head">
+        <img class="icon" src="img/colorblind.webp" alt="Colorblind Eye Exam Test icon" width="76" height="76">
+        <div>
+          <h2>Colorblind Eye Exam Test</h2>
+          <div class="platforms"><span class="plat">iPhone &amp; iPad</span><span class="plat">Mac</span></div>
+        </div>
+      </div>
+      <p class="pitch">Quick color-vision screening tests, with reports you can keep.</p>
+      <div class="links">
+        <a class="btn primary" href="https://yohann305.github.io/app-legal/colorblind/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Website</a>
+        <a class="btn" href="https://apps.apple.com/us/app/colorblind-eye-exam-test/id588145141"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.78c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.89 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.43-3.67zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.67 1.37-.59.68-1.1 1.76-.96 2.8 1.01.08 2.05-.52 2.69-1.28z"/></svg>App Store</a>
+        <a class="btn" href="https://apps.apple.com/us/app/colorblind-eye-exam-test/id588145141?platform=mac"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.78c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.89 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.43-3.67zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.67 1.37-.59.68-1.1 1.76-.96 2.8 1.01.08 2.05-.52 2.69-1.28z"/></svg>Mac App Store</a>
+      </div>
+    </article>
+
+    <article class="card" id="wordsearch" style="--tint:#5e5ce6">
+      <div class="head">
+        <img class="icon" src="img/wordsearch.webp" alt="WordSearch Winners icon" width="76" height="76">
+        <div>
+          <h2>WordSearch Winners</h2>
+          <div class="platforms"><span class="plat">iPhone &amp; iPad</span></div>
+        </div>
+      </div>
+      <p class="pitch">Find hidden words on giant boards and rotating 3D puzzles.</p>
+      <div class="links">
+        <a class="btn primary" href="https://yohann305.github.io/app-legal/wordsearch-winners/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Website</a>
+        <a class="btn" href="https://apps.apple.com/us/app/wordsearch-winners/id6813906334"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.78c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.89 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.43-3.67zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.67 1.37-.59.68-1.1 1.76-.96 2.8 1.01.08 2.05-.52 2.69-1.28z"/></svg>App Store</a>
+      </div>
+    </article>
+
+    <article class="card" id="wordguess" style="--tint:#bf5af2">
+      <div class="head">
+        <img class="icon" src="img/wordguess.webp" alt="Word Guess Daily icon" width="76" height="76">
+        <div>
+          <h2>Word Guess Daily</h2>
+          <div class="platforms"><span class="plat">iPhone &amp; iPad</span></div>
+        </div>
+      </div>
+      <p class="pitch">Guess the daily word, keep your streak and build your vocabulary.</p>
+      <div class="links">
+        <a class="btn primary" href="https://yohann305.github.io/app-legal/wordguess/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Website</a>
+        <a class="btn" href="https://apps.apple.com/us/app/word-guess-daily-brain-trainer/id600633777"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.78c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.89 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.43-3.67zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.67 1.37-.59.68-1.1 1.76-.96 2.8 1.01.08 2.05-.52 2.69-1.28z"/></svg>App Store</a>
+      </div>
+    </article>
+
+    <article class="card" id="bachata" style="--tint:#ff375f">
+      <div class="head">
+        <img class="icon" src="img/bachata.webp" alt="Bachata Dance App icon" width="76" height="76">
+        <div>
+          <h2>Bachata Dance App</h2>
+          <div class="platforms"><span class="plat">iPhone &amp; iPad</span></div>
+        </div>
+      </div>
+      <p class="pitch">Learn sensual bachata step by step with instructor-led video lessons.</p>
+      <div class="links">
+        <a class="btn primary" href="https://yohann305.github.io/app-legal/bachata-ios/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Website</a>
+        <a class="btn" href="https://apps.apple.com/us/app/bachata-dance-app/id1670758127"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.78c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.89 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.43-3.67zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.67 1.37-.59.68-1.1 1.76-.96 2.8 1.01.08 2.05-.52 2.69-1.28z"/></svg>App Store</a>
+      </div>
+    </article>
+
+  </div>
+
+  <section class="more" aria-labelledby="more-title">
+    <h3 id="more-title">More apps by Yohann</h3>
+    <div class="mini-grid">
+      <a class="mini" href="https://apps.apple.com/us/app/game-67-of-the-world-series/id6761867456">
+        <img src="img/game67.webp" alt="" width="52" height="52" loading="lazy">
+        <div><b>Game 67 of the World Series</b><span>Chase and catch fleeing cubes · iPhone &amp; iPad</span></div>
+        <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="mini" href="https://apps.apple.com/us/app/cam-old-photo-effects-camera/id1435611835">
+        <img src="img/cam-old-photo.webp" alt="" width="52" height="52" loading="lazy">
+        <div><b>Cam Old Photo Effects Camera</b><span>Vintage frames, grain and black &amp; white · iPhone &amp; iPad</span></div>
+        <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="mini" href="https://apps.apple.com/us/app/ipa-scramble/id1165103246">
+        <img src="img/ipa-scramble.webp" alt="" width="52" height="52" loading="lazy">
+        <div><b>IPA Scramble</b><span>Lyric diction word game · iPhone &amp; iPad</span></div>
+        <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    © 2026 Yohann Taieb ·
+    <a href="https://apps.apple.com/us/developer/yohann-taieb/id325843250">App Store developer page</a> ·
+    <a href="https://play.google.com/store/apps/developer?id=Best+Apps+www.AppsFresh.com">Google Play developer page</a> ·
+    <a href="https://yohann305.github.io/app-legal/">Privacy &amp; support pages</a>
+  </div>
+</footer>
+
+<script>
+  // Pointer-follow glow on cards (disabled for reduced motion).
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.card').forEach(function (card) {
+      card.addEventListener('pointermove', function (e) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+  }
+</script>
+</body>
+</html>
