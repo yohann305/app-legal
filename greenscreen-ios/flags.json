@@ -7,7 +7,7 @@
   "min_supported_version": "1.0",
   "post_close_offer": true,
   "post_close_offer_cooldown_days": 3,
-  "review_prompt_trigger": "third_win",
+  "review_prompt_trigger": "second_win",
   "review_min_days": 0,
   "review_min_wins": 1
 }
